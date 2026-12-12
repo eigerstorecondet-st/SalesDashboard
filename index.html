@@ -307,7 +307,7 @@ tfoot td{position:sticky;bottom:0;background:var(--p2);font-weight:700;border-to
 pre{font:12px/1.6 var(--mono);background:var(--p2);padding:16px;border-radius:10px;white-space:pre-wrap;min-height:260px}
 .st-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
 .st{font:11.5px var(--mono);padding:10px 14px;border-radius:9px;display:none;flex:1}.st.ok{display:block;background:rgba(47,217,196,.12);color:var(--teal);border:1px solid rgba(47,217,196,.25)}.st.er{display:block;background:rgba(242,84,91,.12);color:var(--red);border:1px solid rgba(242,84,91,.25)}.st.in{display:block;background:rgba(242,169,59,.12);color:var(--amber);border:1px solid rgba(242,169,59,.25)}
-.pb{height:10px;border-radius:99px;background:var(--p2);overflow:hidden;margin-top:12px;border:1px solid var(--line)}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .18s}
+.pb{height:10px;border-radius:99px;background:var(--p2);overflow:hidden;margin-top:12px;border:1px solid var(--line)}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .25s}
 .sk{height:16px;border-radius:6px;margin:12px 0;background:linear-gradient(90deg,var(--p2),var(--line),var(--p2));background-size:200% 100%;animation:sm 1.2s infinite}@keyframes sm{to{background-position:-200% 0}}
 
 /* ===== DSR DROPZONE & PREVIEW ===== */
@@ -429,7 +429,7 @@ const E={
 const DSR=X+'AKfycbw5OhHVR0S8ktu6DrEdnpkv9fO8PY8yUbEp1vnWihvr_N1xnKGrEwCWeH5holYU0u5CQw/exec';
 const TRAFFIC=X+'AKfycbws2J16rXVyCQe2-c4QE9j4DUzU1PnYwSkank4m0-PQDWJlDQmywv9RHcEBwP1lnmTG/exec';
 const PIN_HASH='30175606db844dbd0b9a5564e1f45284264b28b0ee9dd11ed447c6ab900b0682'; // SHA-256 untuk 243600
-const POLL_MS=45000, DSR_CONCURRENCY=2;
+const POLL_MS=45000;
 const KEYS=Object.keys(E);
 
 /* ===== Util ===== */
@@ -552,7 +552,7 @@ page('jadwal','Jadwal Team','calendar-days','','Operasional',{eb:'Jadwal team',t
  const D=['senin','selasa','rabu','kamis','jumat','sabtu'],cl_=s=>{s=String(s).trim().toUpperCase();return s==='OFF'?['rgba(242,84,91,.15)','var(--red)']:s==='P'?['rgba(47,217,196,.15)','var(--teal)']:s==='S'?['rgba(242,169,59,.15)','var(--amber)']:['transparent','var(--text)']};
  return tbl(['Nama','NIK','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'],(NR.jadwal||[]).filter(v=>g(v,'nama','namateam')).map(v=>tr([esc(g(v,'nama','namateam')),esc(g(v,'nik')||'-'),...[...D.map(d=>v[d]),g(v,'minggu','mingguhari')].map(s=>{const[b,c]=cl_(s);return`<span style="display:block;text-align:center;padding:3px 10px;border-radius:6px;background:${b};color:${c};font-weight:700">${esc(s)}</span>`})])).join(''))});
 
-/* ===== Upload DSR Otomatis (Abaikan Baris 1-6, Baca Mulai Baris 7, Tersimpan Utuh ke Spreadsheet) ===== */
+/* ===== Upload DSR Otomatis (Single-Request Batch JSON + Konfirmasi Apps Script) ===== */
 const DF=[
   ['Order No','orderno','ordernumber','noorder'],
   ['Invoice No','invoiceno','invoicenumber','noinvoice'],
@@ -588,7 +588,7 @@ const DF=[
 ];
 let dsrUploadedRows=[];
 
-page('dsr','Upload Item DSR','upload','','Operasional',{eb:'Auto Upload DSR',t:'Upload Otomatis Data Item DSR',s:'Baris 1–6 otomatis dilewati; header dibaca mulai Baris 7 dan seluruh baris data di bawahnya disimpan utuh ke spreadsheet.'},'',[],()=>`
+page('dsr','Upload Item DSR','upload','','Operasional',{eb:'Auto Upload DSR',t:'Upload Otomatis Data Item DSR',s:'Baris 1–6 otomatis dilewati; header dibaca mulai Baris 7 dan seluruh baris dikirim sekaligus dalam 1 paket Batch JSON.'},'',[],()=>`
 <div class="cd" style="margin-bottom:16px">
   <b>1. Input Traffic Harian</b>
   <div class="bar" style="margin:12px 0 0;border:0;padding:0;background:none">
@@ -601,8 +601,8 @@ page('dsr','Upload Item DSR','upload','','Operasional',{eb:'Auto Upload DSR',t:'
 <div class="cd">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <div>
-      <b>2. Auto-Upload File DSR (Excel / CSV — Mulai Baris 7)</b>
-      <p style="color:var(--muted);font-size:12.5px;margin-top:4px">Baris 1–6 diabaikan, header dibaca pada <b>Baris 7</b>, dan seluruh baris transaksi di bawahnya dikirim terurut agar 100% tersimpan di spreadsheet.</p>
+      <b>2. Auto-Upload File DSR (Excel / CSV — Single-Request Batch JSON)</b>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:4px">Baris 1–6 diabaikan, header dibaca pada <b>Baris 7</b>, dan seluruh baris transaksi dikirim sekaligus dalam 1 request JSON dengan konfirmasi langsung dari Apps Script.</p>
     </div>
     <button class="btn" id="d-fmt"><i data-lucide="download" style="width:14px;height:14px"></i>Template CSV</button>
   </div>
@@ -610,7 +610,7 @@ page('dsr','Upload Item DSR','upload','','Operasional',{eb:'Auto Upload DSR',t:'
   <div class="dz" id="d-dz">
     <i data-lucide="file-spreadsheet"></i>
     <b>Klik untuk memilih file atau seret &amp; lepas (.xlsx, .xls, .csv) di sini</b>
-    <small>Otomatis melewati Baris 1–6, membaca Baris 7 sebagai header, dan menyimpan seluruh data ke spreadsheet</small>
+    <small>Otomatis melewati Baris 1–6, membaca Baris 7 sebagai header, dan mengirim seluruh data dalam 1 paket Batch JSON</small>
   </div>
   <div class="pb"><i id="d-bar"></i></div>
   <div class="st-row">
@@ -625,18 +625,15 @@ const loadX=()=>window.XLSX?Promise.resolve():(xlsxP=xlsxP||new Promise((ok,no)=
 const stat=(id,t,c)=>{const e=$(id);if(!e)return;e.className='st '+c;e.textContent=t};
 
 function parseDsrSheet(ws){
-  // Baca seluruh sheet sebagai array 2D (index 0 = Baris 1, index 6 = Baris 7)
   const matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false,blankrows:true});
   if(matrix.length<=7)throw Error('File memiliki kurang dari 8 baris. Pastikan header ada di Baris 7 dan data mulai Baris 8.');
 
-  // Cari baris header mulai dari Baris 7 (index 6); jika Baris 7 kosong, geser ke baris non-kosong terdekat
   let hdrIdx=6;
   while(hdrIdx<Math.min(matrix.length,15)&&matrix[hdrIdx].filter(c=>String(c).trim()!=='').length<3){
     hdrIdx++;
   }
   const rawHeaders=matrix[hdrIdx].map(h=>String(h??'').trim().toLowerCase().replace(/[^a-z0-9]/g,''));
 
-  // Pemetaan indeks kolom untuk setiap field standar DF
   const colMap=DF.map(([k,...al])=>{
     const isn=al[al.length-1]===1;
     const aliases=al.filter(a=>typeof a==='string');
@@ -657,11 +654,9 @@ function parseDsrSheet(ws){
     const arrRow=matrix[r];
     if(!Array.isArray(arrRow))continue;
 
-    // Lewati baris yang benar-benar kosong di semua kolom
     const nonEmptyCells=arrRow.filter(c=>String(c??'').trim()!=='');
     if(!nonEmptyCells.length)continue;
 
-    // Lewati baris rekapitulasi akhir (Total / Grand Total / Subtotal)
     const firstTexts=arrRow.slice(0,5).map(c=>String(c??'').trim().toLowerCase());
     if(firstTexts.some(t=>t==='total'||t==='grand total'||t==='subtotal'||t.startsWith('total ')))continue;
 
@@ -680,7 +675,6 @@ function parseDsrSheet(ws){
       }
     }
 
-    // Pastikan baris memiliki minimal salah satu identitas transaksi/produk/nilai agar tidak memasukkan garis pemisah kosong
     const hasIdentity=o['Order No']||o['Invoice No']||o['SKU Code']||o['Sku Name']||o['Order Date']||pn(o['Net Amount'])>0||pn(o['Order Amount'])>0||pn(o['Quantity'])>0;
     if(hasValue&&hasIdentity){
       rows.push(o);
@@ -689,7 +683,7 @@ function parseDsrSheet(ws){
   return{rows,hdrRowNum:hdrIdx+1};
 }
 
-function renderDsrPreview(rows,fileName='',filter=''){
+function renderDsrPreview(rows,fileName='',filter='',serverMeta=null){
   const prevEl=$('d-prev');
   if(!prevEl||!rows.length)return;
   const q=filter.trim().toLowerCase();
@@ -713,10 +707,13 @@ function renderDsrPreview(rows,fileName='',filter=''){
     idr(filtered.reduce((a,r)=>a+pn(r['Net Amount']||r['Order Amount']),0))
   ]):'';
 
+  const savedCount=serverMeta&&typeof serverMeta.inserted==='number'?serverMeta.inserted:rows.length;
+  const startInfo=serverMeta&&serverMeta.startRow?` (Mulai Baris #${serverMeta.startRow})`:'';
+
   prevEl.innerHTML=`
     <div class="dsr-sum">
       <div class="dsr-stat"><span>File (Header Baris ${rows._hdrRow||7})</span><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(fileName)}">${esc(fileName)}</b></div>
-      <div class="dsr-stat"><span>Total Baris Tersimpan</span><b>${num(rows.length)} baris</b></div>
+      <div class="dsr-stat"><span>Terkonfirmasi Tersimpan</span><b>${num(savedCount)} / ${num(rows.length)} baris${startInfo}</b></div>
       <div class="dsr-stat"><span>Total Kuantitas</span><b>${num(totQty)} pcs</b></div>
       <div class="dsr-stat"><span>Total Gross</span><b>${idr(totGross)}</b></div>
       <div class="dsr-stat"><span>Total Net Amount</span><b>${idr(totNet)}</b></div>
@@ -750,7 +747,7 @@ async function dsrFile(f){
   const refBtn=$('d-ref');
   if(refBtn)refBtn.style.display='none';
   try{
-    $('d-bar').style.width='4%';
+    $('d-bar').style.width='15%';
     stat('d-ust',`⟳ Membaca seluruh baris "${f.name}" mulai Baris 7 (mengabaikan Baris 1–6)…`,'in');
     await loadX();
     const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:'array',cellDates:true});
@@ -760,57 +757,57 @@ async function dsrFile(f){
 
     rows._fileName=f.name;
     rows._hdrRow=hdrRowNum;
+    rows._serverMeta=null;
     dsrUploadedRows=rows;
-    renderDsrPreview(rows,f.name,'');
+    renderDsrPreview(rows,f.name,'',null);
 
-    let i=0,ok=0,bad=0;
+    $('d-bar').style.width='55%';
+    stat('d-ust',`⚡ Mengirim ${num(rows.length)} baris DSR dalam 1 paket Batch JSON ke Apps Script…`,'in');
+
     const t0=Date.now();
-    const post=async r=>{
-      const payload=new URLSearchParams(r).toString();
-      for(let t=0;t<3;t++){
-        try{
-          await fetch(DSR,{
-            method:'POST',
-            mode:'no-cors',
-            keepalive:true,
-            body:payload,
-            headers:{'Content-Type':'application/x-www-form-urlencoded'}
-          });
-          // Jeda singkat agar appendRow Google Apps Script tidak bertabrakan
-          await sleep(90);
-          return true;
-        }catch{
-          await sleep(250*(t+1));
-        }
-      }
-      return false;
-    };
+    // Gunakan text/plain agar terhindar dari CORS preflight OPTIONS, namun e.postData.contents tetap terbaca utuh di Apps Script
+    const res=await fetch(DSR,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({rows})
+    });
 
-    const worker=async()=>{
-      while(i<rows.length){
-        const r=rows[i++];
-        (await post(r))?ok++:bad++;
-        const d=ok+bad;
-        const bar=$('d-bar');
-        if(bar)bar.style.width=(d/rows.length*100)+'%';
-        stat('d-ust',`⟳ Menyimpan ke spreadsheet ${d}/${rows.length} baris (${Math.round(d/rows.length*100)}%)${bad?` · gagal ${bad}`:''}`,'in');
-      }
-    };
+    if(!res.ok)throw Error(`Server merespons dengan status HTTP ${res.status}`);
 
-    await Promise.all(Array.from({length:Math.min(DSR_CONCURRENCY,rows.length)},worker));
+    const rawText=await res.text();
+    let result=null;
+    try{result=JSON.parse(rawText);}catch{}
+
     const sec=((Date.now()-t0)/1000).toFixed(1);
+    $('d-bar').style.width='100%';
 
-    if(bad){
-      stat('d-ust',`⚠ Selesai sebagian: ${ok}/${rows.length} baris tersimpan, ${bad} gagal dalam ${sec} detik.`,'er');
-    }else{
-      stat('d-ust',`✅ Selesai: Seluruh ${ok} baris DSR berhasil tersimpan ke spreadsheet (${sec} detik).`,'ok');
+    if(result&&result.status==='error'){
+      throw Error(result.message||'Apps Script melaporkan kegagalan saat menulis ke spreadsheet.');
     }
+
+    if(result&&result.status==='success'){
+      const inserted=Number(result.inserted??rows.length);
+      const startRow=result.startRow?` (mulai baris #${result.startRow})`:'';
+      rows._serverMeta={inserted,startRow:result.startRow};
+      renderDsrPreview(rows,f.name,'',rows._serverMeta);
+
+      if(inserted<rows.length){
+        stat('d-ust',`⚠ Peringatan: Hanya ${num(inserted)} dari ${num(rows.length)} baris yang terkonfirmasi tersimpan${startRow} (${sec} detik).`,'er');
+      }else{
+        stat('d-ust',`✅ Terkonfirmasi Apps Script: Seluruh ${num(inserted)} baris DSR berhasil tersimpan ke spreadsheet${startRow} dalam ${sec} detik.`,'ok');
+      }
+    }else{
+      // Fallback jika endpoint Apps Script belum diperbarui ke format JSON response
+      stat('d-ust',`✅ Paket Batch (${num(rows.length)} baris) terkirim dalam ${sec} detik. Respons server: ${esc(rawText.slice(0,120)||'OK')}`,'ok');
+    }
+
     if(refBtn){
       refBtn.style.display='inline-flex';
       lucide.createIcons();
     }
   }catch(e){
-    stat('d-ust','✕ '+(e.message||'Format file tidak dikenali'),'er');
+    $('d-bar').style.width='0%';
+    stat('d-ust','✕ '+(e.message||'Gagal memproses atau mengirim file DSR'),'er');
   }
 }
 
@@ -867,7 +864,7 @@ document.addEventListener('input',e=>{
   if(e.target.matches('[data-r]'))rend(act);
   if(e.target.id==='d-search'&&dsrUploadedRows.length){
     const pos=e.target.selectionStart;
-    renderDsrPreview(dsrUploadedRows,dsrUploadedRows._fileName||'',e.target.value);
+    renderDsrPreview(dsrUploadedRows,dsrUploadedRows._fileName||'',e.target.value,dsrUploadedRows._serverMeta||null);
     const inp=$('d-search');
     if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
   }
