@@ -100,6 +100,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .lk-wrap h2{font:700 20px var(--disp);letter-spacing:.02em;color:#fff}
 .lk-sub{font:400 12.5px var(--body);color:#8693AE;margin-top:4px}
 
+/* Pure Numeric Input + 6 Illuminated Slots */
 .pin-box{position:relative;margin:22px 0 12px;cursor:text}
 #pin{
   position:absolute;inset:0;width:100%;height:100%;
@@ -289,9 +290,9 @@ h3.sec{font:600 15px var(--disp);margin:34px 0 14px;display:flex;align-items:cen
 .hero svg{width:min(360px,100%);height:110px}.hl{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 4.5s ease-in-out infinite;filter:drop-shadow(0 0 6px var(--teal))}@keyframes dr{0%,8%{stroke-dashoffset:1}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bar label{font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 select,input[type=text],input[type=date],input[type=number]{padding:9px 12px;background:var(--p2);color:var(--text);border:1px solid var(--line);border-radius:8px;font-size:13px;outline:0}select:focus,input:focus{border-color:var(--teal)}
-.btn{font:600 11.5px var(--mono);letter-spacing:.5px;text-transform:uppercase;padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--p2);transition:.15s;display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn{font:600 11.5px var(--mono);letter-spacing:.5px;text-transform:uppercase;padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--p2);transition:.15s}.btn:hover{border-color:var(--teal);color:var(--teal)}
 .btn.p{background:linear-gradient(135deg,#34e6cb,#21b89e);color:#05201b;border-color:transparent;font-weight:700}.btn.p:hover{filter:brightness(1.07);color:#05201b}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.ld::before{content:'';display:inline-block;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:4px;animation:rt .7s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}
+.btn.ld::before{content:'';display:inline-block;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:7px;vertical-align:-2px;animation:rt .7s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}
 .kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .kp{position:relative;background:var(--panel);padding:18px 16px}.kp .l{font:10px var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}.kp .v{font:700 22px var(--disp);margin-top:8px;word-break:break-word}.kp .d{font:11px var(--mono);margin-top:6px;color:var(--muted)}.kp svg{position:absolute;top:14px;right:14px;width:15px;color:var(--teal);opacity:.8}
 .up{color:var(--teal)!important}.dn{color:var(--red)!important}
@@ -305,8 +306,7 @@ tfoot td{position:sticky;bottom:0;background:var(--p2);font-weight:700;border-to
 .hm{display:grid;grid-template-columns:64px repeat(13,minmax(54px,1fr));gap:3px;font-family:var(--mono);min-width:860px}.hm .c{aspect-ratio:1/.8;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px}.hm .d{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:6px}.hm .h{font-size:9px;color:var(--muted);text-align:center}
 .donut{width:90px;height:90px;border-radius:50%;position:relative;flex:none}.donut::after{content:'';position:absolute;inset:18px;border-radius:50%;background:var(--panel)}.lg{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font:10px var(--mono);color:var(--muted)}.lg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
 pre{font:12px/1.6 var(--mono);background:var(--p2);padding:16px;border-radius:10px;white-space:pre-wrap;min-height:260px}
-.st-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
-.st{font:11.5px var(--mono);padding:10px 14px;border-radius:9px;display:none;flex:1}.st.ok{display:block;background:rgba(47,217,196,.12);color:var(--teal);border:1px solid rgba(47,217,196,.25)}.st.er{display:block;background:rgba(242,84,91,.12);color:var(--red);border:1px solid rgba(242,84,91,.25)}.st.in{display:block;background:rgba(242,169,59,.12);color:var(--amber);border:1px solid rgba(242,169,59,.25)}
+.st{font:11.5px var(--mono);padding:10px 14px;border-radius:9px;margin-top:12px;display:none}.st.ok{display:block;background:rgba(47,217,196,.12);color:var(--teal);border:1px solid rgba(47,217,196,.25)}.st.er{display:block;background:rgba(242,84,91,.12);color:var(--red);border:1px solid rgba(242,84,91,.25)}.st.in{display:block;background:rgba(242,169,59,.12);color:var(--amber);border:1px solid rgba(242,169,59,.25)}
 .pb{height:10px;border-radius:99px;background:var(--p2);overflow:hidden;margin-top:12px;border:1px solid var(--line)}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .18s}
 .sk{height:16px;border-radius:6px;margin:12px 0;background:linear-gradient(90deg,var(--p2),var(--line),var(--p2));background-size:200% 100%;animation:sm 1.2s infinite}@keyframes sm{to{background-position:-200% 0}}
 
@@ -320,13 +320,12 @@ pre{font:12px/1.6 var(--mono);background:var(--p2);padding:16px;border-radius:10
 .dz svg{width:28px;height:28px;color:var(--teal);margin-bottom:8px}
 .dz b{display:block;font:600 13.5px var(--disp);color:var(--text)}
 .dz small{display:block;font:12px var(--body);color:var(--muted);margin-top:4px}
-.dsr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.dsr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
 .dsr-stat{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .dsr-stat span{display:block;font:10px var(--mono);color:var(--muted);text-transform:uppercase}
 .dsr-stat b{display:block;font:700 15px var(--disp);color:var(--teal);margin-top:3px}
-.prev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
-.prev-head h4{font:600 13.5px var(--disp);color:var(--text)}
 
+/* Mobile Responsive Navigation */
 @media(max-width:900px){
   .side{
     position:sticky;top:0;left:0;right:0;bottom:auto;width:100%;
@@ -429,7 +428,7 @@ const E={
 const DSR=X+'AKfycbw5OhHVR0S8ktu6DrEdnpkv9fO8PY8yUbEp1vnWihvr_N1xnKGrEwCWeH5holYU0u5CQw/exec';
 const TRAFFIC=X+'AKfycbws2J16rXVyCQe2-c4QE9j4DUzU1PnYwSkank4m0-PQDWJlDQmywv9RHcEBwP1lnmTG/exec';
 const PIN_HASH='30175606db844dbd0b9a5564e1f45284264b28b0ee9dd11ed447c6ab900b0682'; // SHA-256 untuk 243600
-const POLL_MS=45000, DSR_CONCURRENCY=16;
+const POLL_MS=45000, DSR_CONCURRENCY=6;
 const KEYS=Object.keys(E);
 
 /* ===== Util ===== */
@@ -451,7 +450,7 @@ const kp=(l,i,v,d,c)=>`<div class="kp"><i data-lucide="${i}"></i><div class="l">
 const msel=(id,all,def)=>`<select id="${id}" data-r>${all?'<option value="">Semua Bulan</option>':''}${MN.map((m,i)=>`<option value="${i}"${i===def?' selected':''}>${m}</option>`).join('')}</select>`;
 const cur=()=>new Date().getMonth();
 
-/* ===== Data layer ===== */
+/* ===== Data layer: cache lokal + tarik paralel + render hanya bila berubah ===== */
 const S={},NR={},SIG={},FL={},TS={},subs={};let lastSync=0,lastErr=0;
 const cs=(k,d)=>{try{localStorage.setItem('sc_'+k,JSON.stringify(d))}catch{}},cl=k=>{try{return JSON.parse(localStorage.getItem('sc_'+k)||'null')}catch{return null}};
 const on=(ks,f)=>ks.forEach(k=>(subs[k]=subs[k]||[]).push(f));
@@ -552,11 +551,10 @@ page('jadwal','Jadwal Team','calendar-days','','Operasional',{eb:'Jadwal team',t
  const D=['senin','selasa','rabu','kamis','jumat','sabtu'],cl_=s=>{s=String(s).trim().toUpperCase();return s==='OFF'?['rgba(242,84,91,.15)','var(--red)']:s==='P'?['rgba(47,217,196,.15)','var(--teal)']:s==='S'?['rgba(242,169,59,.15)','var(--amber)']:['transparent','var(--text)']};
  return tbl(['Nama','NIK','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'],(NR.jadwal||[]).filter(v=>g(v,'nama','namateam')).map(v=>tr([esc(g(v,'nama','namateam')),esc(g(v,'nik')||'-'),...[...D.map(d=>v[d]),g(v,'minggu','mingguhari')].map(s=>{const[b,c]=cl_(s);return`<span style="display:block;text-align:center;padding:3px 10px;border-radius:6px;background:${b};color:${c};font-weight:700">${esc(s)}</span>`})])).join(''))});
 
-/* ===== Upload DSR Otomatis Cepat (Abaikan Baris 1-6, Baca Mulai Baris 7) ===== */
+/* ===== Upload DSR Otomatis (Abaikan Baris 1-6, Baca Mulai Baris 7) ===== */
 const DF=[['Order No','orderno','ordernumber'],['Invoice No','invoiceno','invoicenumber'],['Order Date','orderdate'],['Order Amount','orderamount','orderamt',1],['Bill Status','billstatus'],['Transaction Type','transactiontype','transtype'],['SKU Code','skucode','code'],['Sku Name','skuname','name'],['Category Lv.3','categorylv3','catlv3'],['Category Lv.4','categorylv4','catlv4'],['Brand','brand','brandname'],['Location','location','storelocation'],['Quantity','quantity','qty',1],['Sale Price','saleprice','price',1],['Sales Person','salesperson','sales'],['Gross Amount','grossamount','grossamt','gross',1],['Promotion Value','promotionvalue','promovalue',1],['Promotion Name','promotionname','promoname'],['Coupon Value','couponvalue','couponval',1],['Coupon Code','couponcode'],['Coupon Description','coupondescription','coupondesc'],['Coupon Remarks','couponremarks'],['Employee Discount','employeediscount','empdisc',1],['Loyalty Point','loyaltypoint','loyaltypt',1],['Customer Phone','customerphone','custphone'],['Customer Email','customeremail','custemail'],['Discount Amount','discountamount','discamt',1],['Net Amount','netamount','netamt',1],['Shipping Cost','shippingcost','shipcost',1],['Shipping Discount','shippingdiscount','shipdisc',1],['Customer Name','customername','custname']];
-let dsrUploadedRows=[];
 
-page('dsr','Upload Item DSR','upload','','Operasional',{eb:'Auto Upload DSR',t:'Upload Otomatis Data Item DSR',s:'Baris 1–6 otomatis dilewati; header dibaca langsung mulai Baris 7, dipetakan ke 31 kolom standar, dan dikirim cepat ke Sheet.'},'',[],()=>`
+page('dsr','Upload Item DSR','upload','','Operasional',{eb:'Auto Upload DSR',t:'Upload Otomatis Data Item DSR',s:'Baris 1–6 otomatis dilewati; header dibaca langsung mulai Baris 7, dipetakan ke 31 kolom standar, dikirim paralel ke Sheet, dan menyinkronkan dashboard.'},'',[],()=>`
 <div class="cd" style="margin-bottom:16px">
   <b>1. Input Traffic Harian</b>
   <div class="bar" style="margin:12px 0 0;border:0;padding:0;background:none">
@@ -570,21 +568,18 @@ page('dsr','Upload Item DSR','upload','','Operasional',{eb:'Auto Upload DSR',t:'
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <div>
       <b>2. Auto-Upload File DSR (Excel / CSV — Mulai Baris 7)</b>
-      <p style="color:var(--muted);font-size:12.5px;margin-top:4px">Baris 1–6 otomatis diabaikan dan langsung membaca header pada <b>Baris 7</b>. Dikirim paralel (${DSR_CONCURRENCY} jalur) agar proses selesai dalam hitungan detik.</p>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:4px">Baris 1–6 otomatis diabaikan dan langsung membaca header pada <b>Baris 7</b>. File langsung diproses otomatis tanpa klik tambahan.</p>
     </div>
-    <button class="btn" id="d-fmt"><i data-lucide="download" style="width:14px;height:14px"></i>Template CSV</button>
+    <button class="btn" id="d-fmt">Download Template CSV</button>
   </div>
   <input type="file" id="d-file" accept=".xlsx,.xls,.csv" hidden>
   <div class="dz" id="d-dz">
     <i data-lucide="file-spreadsheet"></i>
     <b>Klik untuk memilih file atau seret &amp; lepas (.xlsx, .xls, .csv) di sini</b>
-    <small>Otomatis melewati Baris 1–6, membaca Baris 7 sebagai header, dan menyimpan seluruh data secara cepat</small>
+    <small>Otomatis melewati Baris 1–6, membaca Baris 7 sebagai header, dan mengirim paralel (${DSR_CONCURRENCY} worker)</small>
   </div>
   <div class="pb"><i id="d-bar"></i></div>
-  <div class="st-row">
-    <div class="st" id="d-ust" style="margin-top:0"></div>
-    <button class="btn p" id="d-ref" style="display:none"><i data-lucide="refresh-cw" style="width:14px;height:14px"></i>Refresh Data</button>
-  </div>
+  <div class="st" id="d-ust"></div>
   <div id="d-prev"></div>
 </div>`);
 
@@ -592,71 +587,13 @@ let xlsxP;
 const loadX=()=>window.XLSX?Promise.resolve():(xlsxP=xlsxP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(Error('Gagal memuat pembaca Excel'));document.head.appendChild(s)}));
 const stat=(id,t,c)=>{const e=$(id);if(!e)return;e.className='st '+c;e.textContent=t};
 
-function renderDsrPreview(rows,fileName='',filter=''){
-  const prevEl=$('d-prev');
-  if(!prevEl||!rows.length)return;
-  const q=filter.trim().toLowerCase();
-  const filtered=q?rows.filter(r=>
-    (r['Order No']||'').toLowerCase().includes(q)||
-    (r['Invoice No']||'').toLowerCase().includes(q)||
-    (r['SKU Code']||'').toLowerCase().includes(q)||
-    (r['Sku Name']||'').toLowerCase().includes(q)||
-    (r['Sales Person']||'').toLowerCase().includes(q)
-  ):rows;
-
-  const totQty=rows.reduce((a,r)=>a+pn(r['Quantity']),0);
-  const totGross=rows.reduce((a,r)=>a+pn(r['Gross Amount']),0);
-  const totNet=rows.reduce((a,r)=>a+pn(r['Net Amount']||r['Order Amount']||r['Gross Amount']),0);
-
-  const foot=filtered.length?tr([
-    'Total ('+filtered.length+' item)','','','','','','',
-    num(filtered.reduce((a,r)=>a+pn(r['Quantity']),0)),
-    idr(filtered.reduce((a,r)=>a+pn(r['Gross Amount']),0)),
-    idr(filtered.reduce((a,r)=>a+pn(r['Discount Amount']),0)),
-    idr(filtered.reduce((a,r)=>a+pn(r['Net Amount']||r['Order Amount']),0))
-  ]):'';
-
-  prevEl.innerHTML=`
-    <div class="dsr-sum">
-      <div class="dsr-stat"><span>File Upload (Mulai Baris 7)</span><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(fileName)}">${esc(fileName)}</b></div>
-      <div class="dsr-stat"><span>Total Item Upload</span><b>${num(rows.length)} baris</b></div>
-      <div class="dsr-stat"><span>Total Kuantitas</span><b>${num(totQty)} pcs</b></div>
-      <div class="dsr-stat"><span>Total Gross</span><b>${idr(totGross)}</b></div>
-      <div class="dsr-stat"><span>Total Net Amount</span><b>${idr(totNet)}</b></div>
-    </div>
-    <div class="prev-head">
-      <h4>Pratinjau Data Upload (${filtered.length} dari ${rows.length} baris)</h4>
-      <input type="text" id="d-search" value="${esc(filter)}" placeholder="Cari Order, SKU, Produk, Sales…" style="width:min(280px,100%)">
-    </div>
-    ${tbl(
-      ['No','Order No','Invoice No','Tanggal','SKU Code','Nama Produk','Sales Person','Qty','Gross','Diskon','Net Amount'],
-      filtered.map((r,idx)=>tr([
-        idx+1,
-        esc(r['Order No']||'-'),
-        esc(r['Invoice No']||'-'),
-        esc(r['Order Date']||'-'),
-        esc(r['SKU Code']||'-'),
-        esc(r['Sku Name']||'-'),
-        esc(r['Sales Person']||'-'),
-        num(pn(r['Quantity'])),
-        idr(pn(r['Gross Amount'])),
-        idr(pn(r['Discount Amount'])),
-        idr(pn(r['Net Amount']||r['Order Amount']))
-      ])).join(''),
-      foot
-    )}`;
-  lucide.createIcons();
-}
-
 async function dsrFile(f){
   if(!f)return;
-  const refBtn=$('d-ref');
-  if(refBtn)refBtn.style.display='none';
   try{
-    $('d-bar').style.width='5%';
+    $('d-bar').style.width='0%';
     stat('d-ust',`⟳ Membaca file "${f.name}" mulai Baris 7 (mengabaikan Baris 1–6)…`,'in');
     await loadX();
-    const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:'array',dense:true});
+    const wb=XLSX.read(new Uint8Array(await f.arrayBuffer()),{type:'array'});
     const js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{range:6,defval:''});
     const rows=js.map(r=>{
       const n=N(r),o={};
@@ -671,26 +608,46 @@ async function dsrFile(f){
 
     if(!rows.length)throw Error('Tidak ada baris data DSR valid ditemukan mulai Baris 7. Periksa header kolom di Baris 7.');
 
-    dsrUploadedRows=rows;
-    dsrUploadedRows._fileName=f.name;
-    renderDsrPreview(rows,f.name,'');
+    const totQty=rows.reduce((a,r)=>a+pn(r['Quantity']),0);
+    const totNet=rows.reduce((a,r)=>a+pn(r['Net Amount']||r['Order Amount']||r['Gross Amount']),0);
+    const prevEl=$('d-prev');
+    if(prevEl){
+      prevEl.innerHTML=`
+        <div class="dsr-sum">
+          <div class="dsr-stat"><span>File (Mulai Baris 7)</span><b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.name)}</b></div>
+          <div class="dsr-stat"><span>Total Baris Valid</span><b>${num(rows.length)} item</b></div>
+          <div class="dsr-stat"><span>Total Kuantitas</span><b>${num(totQty)} pcs</b></div>
+          <div class="dsr-stat"><span>Estimasi Omzet</span><b>${idr(totNet)}</b></div>
+        </div>
+        <div style="margin-top:14px">
+          ${tbl(['Order No','Tanggal','SKU Code','Nama Produk','Sales Person','Qty','Net Amount'],
+            rows.slice(0,5).map(r=>tr([
+              esc(r['Order No']||r['Invoice No']||'-'),
+              esc(r['Order Date']||'-'),
+              esc(r['SKU Code']||'-'),
+              esc(r['Sku Name']||'-'),
+              esc(r['Sales Person']||'-'),
+              num(pn(r['Quantity'])),
+              idr(pn(r['Net Amount']||r['Order Amount']))
+            ])).join('')
+          )}
+        </div>`;
+    }
 
     let i=0,ok=0,bad=0;
     const t0=Date.now();
     const post=async r=>{
-      const payload=new URLSearchParams(r).toString();
-      for(let t=0;t<2;t++){
+      for(let t=0;t<3;t++){
         try{
           await fetch(DSR,{
             method:'POST',
             mode:'no-cors',
-            keepalive:true,
-            body:payload,
+            body:new URLSearchParams(r).toString(),
             headers:{'Content-Type':'application/x-www-form-urlencoded'}
           });
           return true;
         }catch{
-          await sleep(150*(t+1));
+          await sleep(300*(t+1));
         }
       }
       return false;
@@ -703,9 +660,7 @@ async function dsrFile(f){
         const d=ok+bad;
         const bar=$('d-bar');
         if(bar)bar.style.width=(d/rows.length*100)+'%';
-        if(d%3===0||d===rows.length){
-          stat('d-ust',`⚡ Mengirim cepat ${d}/${rows.length} baris (${Math.round(d/rows.length*100)}%)${bad?` · gagal ${bad}`:''}`,'in');
-        }
+        stat('d-ust',`⟳ Mengirim otomatis ${d}/${rows.length} baris (${Math.round(d/rows.length*100)}%)${bad?` · gagal ${bad}`:''}`,'in');
       }
     };
 
@@ -715,11 +670,9 @@ async function dsrFile(f){
     if(bad){
       stat('d-ust',`⚠ Selesai sebagian: ${ok}/${rows.length} item terkirim, ${bad} gagal dalam ${sec} detik.`,'er');
     }else{
-      stat('d-ust',`✅ Upload selesai: ${ok} item DSR berhasil disimpan dalam ${sec} detik.`,'ok');
-    }
-    if(refBtn){
-      refBtn.style.display='inline-flex';
-      lucide.createIcons();
+      stat('d-ust',`✅ Selesai otomatis: ${ok} item DSR terkirim dalam ${sec} detik. Menyinkronkan dashboard…`,'ok');
+      await pullMany(['monthly','daily','person','lower','hourly','inv','cls'],true);
+      stat('d-ust',`✅ Selesai & Tersinkron: ${ok} item DSR berhasil masuk (${sec} detik).`,'ok');
     }
   }catch(e){
     stat('d-ust','✕ '+(e.message||'Format file tidak dikenali'),'er');
@@ -774,19 +727,10 @@ PAGES.forEach(p=>on(p.keys,()=>{if(act===p.id)rend(p.id)}));
 function show(id){act=id;document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id==='pg-'+id));document.querySelectorAll('.ni[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
  const p=PAGES.find(x=>x.id===id);if(p.group)nav.querySelector(`[data-g="${p.group}"]`).classList.add('open');rend(id);pullMany(p.keys);window.scrollTo({top:0})}
 nav.onclick=e=>{const b=e.target.closest('.ni');if(!b)return;if(b.dataset.t!==undefined)return b.parentElement.classList.toggle('open');if(b.dataset.p)show(b.dataset.p)};
-
-document.addEventListener('input',e=>{
-  if(e.target.matches('[data-r]'))rend(act);
-  if(e.target.id==='d-search'&&dsrUploadedRows.length){
-    const pos=e.target.selectionStart;
-    renderDsrPreview(dsrUploadedRows,dsrUploadedRows._fileName||'',e.target.value);
-    const inp=$('d-search');
-    if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
-  }
-});
+document.addEventListener('input',e=>{if(e.target.matches('[data-r]'))rend(act)});
 document.addEventListener('change',e=>{if(e.target.matches('[data-r],[data-r2]'))rend(act)});
 
-document.addEventListener('click',async e=>{
+document.addEventListener('click',e=>{
   const dz=e.target.closest('#d-dz');
   if(dz){$('d-file')?.click();return;}
   const t=e.target.closest('button');if(!t)return;
@@ -794,13 +738,6 @@ document.addEventListener('click',async e=>{
   else if(t.id==='wa-copy'){(navigator.clipboard?navigator.clipboard.writeText(waText):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=waText;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).finally(()=>{t.textContent='✓ Tersalin!';setTimeout(()=>t.textContent='Copy Text',1800)})}
   else if(t.id==='d-save')saveTraffic();
   else if(t.id==='d-fmt'){const csv='\ufeff'+DF.map(f=>f[0]).join(',')+'\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='template-dsr.csv';a.click()}
-  else if(t.id==='d-ref'){
-    t.disabled=true;t.classList.add('ld');
-    stat('d-ust','⟳ Menyegarkan data dari server…','in');
-    await pullMany(KEYS,true);
-    t.disabled=false;t.classList.remove('ld');
-    stat('d-ust','✅ Data berhasil di-refresh dan disinkronkan!','ok');
-  }
 });
 
 document.addEventListener('change',e=>{
@@ -923,7 +860,7 @@ pinIn.oninput=e=>{
 lkWrap.onsubmit=e=>{e.preventDefault();verifyPin()};
 renderSlots();
 
-/* ===== Boot ===== */
+/* ===== Boot: cache dulu → tampil seketika; lalu tarik data terbaru paralel ===== */
 KEYS.forEach(k=>{const c=cl(k);if(c){S[k]=c;SIG[k]=JSON.stringify(c);NR[k]=c.map(N)}});
 lucide.createIcons();show('dash');
 pull('monthly');pull('daily');setTimeout(()=>KEYS.forEach(k=>pull(k)),350);
